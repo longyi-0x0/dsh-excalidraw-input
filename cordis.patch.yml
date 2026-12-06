@@ -1,0 +1,15 @@
+# dsh-excalidraw-input — 把工作区里的 Excalidraw 画布接进 DeepSeek Harness。
+#
+# 本文件是 profile 的补丁层：`dsh` 读取 package.json 的 `dsh.bundle.patch` 后按顺序应用它。
+# 安装由 DSH 的 plugin_manager（action: install_bundle）完成——不要手写 profile 的
+# package.json / cordis.patch.yml，也不要在 profile 目录里跑 pnpm。
+#
+# 注意：补丁会**整体替换**匹配行的 config，所以这里只声明本插件自己的行，不要顺带改别人的行。
+#
+# 配置项（实现后生效）：
+#   directory: graphics    # 新画布默认落在工作区下的哪个子目录
+#   maxCanvasBytes: 8388608
+#   maxElements: 20000
+- insert:
+    - id: dsh-excalidraw-input
+      name: dsh-excalidraw-input

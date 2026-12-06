@@ -1,0 +1,68 @@
+{
+  "name": "dsh-excalidraw-input",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Open an Excalidraw sketch from the chat + menu and attach it as a PNG.",
+  "license": "MIT",
+  "main": "lib/index.mjs",
+  "exports": {
+    ".": "./lib/index.mjs",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "lib/index.mjs",
+    "lib/client.js",
+    "lib/editor-assets.mjs",
+    "editor/dist",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "cordis",
+    "excalidraw",
+    "canvas",
+    "diagram",
+    "agent-tools",
+    "prototype",
+    "wireframe"
+  ],
+  "scripts": {
+    "check": "node --check lib/client.js && node --check lib/index.mjs && node --check lib/editor-assets.mjs",
+    "build:editor": "vite build && node editor/copy-fonts.mjs"
+  },
+  "devDependencies": {
+    "@excalidraw/excalidraw": "0.18.1",
+    "@vitejs/plugin-react": "^4.3.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "vite": "^6.0.0"
+  },
+  "engines": {
+    "dsh": "^0.2.2-rc.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-commands",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}

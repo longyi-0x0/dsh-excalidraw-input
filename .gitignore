@@ -1,0 +1,16 @@
+# 依赖与构建产物
+node_modules/
+
+# pnpm 的项目级内容寻址存储（本机 store 落在工程内，属缓存，不是源码）
+.pnpm-store/
+
+# Excalidraw 前端静态资源：由构建脚本产出，不进版本库
+# （体积大，且可以从源码重建）
+editor/dist/
+
+# 本地实验与临时产物
+.tmp/
+*.log
+
+# macOS
+.DS_Store

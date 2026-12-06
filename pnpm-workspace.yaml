@@ -1,0 +1,11 @@
+# esbuild 需要跑 postinstall 才能放置它的原生二进制；pnpm 默认拦截构建脚本。
+# 不批准的话 vite build 会因为 esbuild 不可用而失败。
+#
+# pnpm 11 用 allowBuilds 放行依赖的构建脚本。这里必须是真正的布尔值：
+# 实测（pnpm 11.5.0）占位字符串会让 pnpm 直接忽略构建脚本并报 ERR_PNPM_IGNORED_BUILDS。
+# onlyBuiltDependencies 是 pnpm 10 的旧写法，在 11 下已不足以放行，保留只为兼容旧版贡献者。
+allowBuilds:
+  esbuild: true
+
+onlyBuiltDependencies:
+  - esbuild

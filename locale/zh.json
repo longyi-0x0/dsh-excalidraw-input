@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Excalidraw 画板",
+    "description": "从聊天输入框的 + 菜单打开 Excalidraw，绘制后将 PNG 加入当前消息的附件。"
+  }
+}

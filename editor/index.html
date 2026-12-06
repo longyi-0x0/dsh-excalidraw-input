@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>dsh-graphics · 画布编辑器</title>
+    <script>
+      // Excalidraw 默认从 CDN 取字体。设成相对路径，让它走宿主伺服的本地产物
+      // （editor/dist/fonts/，由构建脚本从包里拷过来）——离线可用，且不依赖第三方 CDN。
+      window.EXCALIDRAW_ASSET_PATH = './';
+    </script>
+    <style>
+      html, body, #root { height: 100%; margin: 0; padding: 0; }
+      body { font-family: system-ui, -apple-system, "PingFang SC", sans-serif; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./src/main.jsx"></script>
+  </body>
+</html>
